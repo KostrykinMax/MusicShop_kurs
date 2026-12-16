@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="UP03_MUSICSHOP/UP03_MUSICSHOP.csproj" />
+  <Project Path="MusicShopApi/MusicShopApi.csproj" />
+</Solution>

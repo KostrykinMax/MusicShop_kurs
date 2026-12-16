@@ -1,0 +1,44 @@
+﻿<Window x:Class="UP03_MUSICSHOP.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Музыкальный магазин - Вход" Height="520" Width="560"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Border Margin="28" Background="White" CornerRadius="8" Padding="32" BorderBrush="#D7E2DF" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Музыкальный магазин" FontSize="28" FontWeight="Bold" Foreground="#2E6B62" />
+            <TextBlock Grid.Row="1" Text="Вход в систему" Margin="0,4,0,18" Foreground="#6B7A80" />
+
+            <Grid Grid.Row="2" VerticalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Логин" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <TextBox Grid.Row="1" x:Name="LoginBox" />
+                <TextBlock Grid.Row="2" Text="Пароль" FontWeight="SemiBold" Margin="0,4,0,4" />
+                <PasswordBox Grid.Row="3" x:Name="PasswordBox" />
+                <TextBlock Grid.Row="4" x:Name="ErrorText" Foreground="#B33A3A" TextWrapping="Wrap" MinHeight="24" Margin="0,4,0,0" />
+            </Grid>
+
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                <Button Content="Войти" Click="Login_Click" Width="150" />
+                <Button Content="Гость" Click="Guest_Click" Width="120" Background="#5E7E78" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="4" HorizontalAlignment="Center" Margin="0,16,0,0">
+                <Hyperlink Click="Register_Click">Зарегистрироваться</Hyperlink>
+            </TextBlock>
+        </Grid>
+    </Border>
+</Window>
