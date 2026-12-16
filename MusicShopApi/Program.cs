@@ -6,7 +6,7 @@ builder.Services.AddEndpointsApiExplorer();
 
 
 var cs = builder.Configuration.GetConnectionString("MusicShop")
-    ?? "Server=stud-mssql.sttec.yar.ru,38325;Database=user42_db;User Id=user42_db;Password=user42;TrustServerCertificate=True;Encrypt=False;";
+    ?? "Server=stud-mssql.sttec.yar.ru,38325;Database=user45_db;User Id=user45_db;Password=user45;TrustServerCertificate=True;Encrypt=False;";
 
 var app = builder.Build();
 

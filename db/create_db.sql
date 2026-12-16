@@ -1,9 +1,9 @@
-﻿IF OBJECT_ID('dbo.OrderItems', 'U') IS NOT NULL DROP TABLE dbo.OrderItems;
-IF OBJECT_ID('dbo.Orders', 'U') IS NOT NULL DROP TABLE dbo.Orders;
-IF OBJECT_ID('dbo.Products', 'U') IS NOT NULL DROP TABLE dbo.Products;
-IF OBJECT_ID('dbo.Users', 'U') IS NOT NULL DROP TABLE dbo.Users;
+﻿IF OBJECT_ID('dbo.ms_OrderItems', 'U') IS NOT NULL DROP TABLE dbo.ms_OrderItems;
+IF OBJECT_ID('dbo.ms_Orders', 'U') IS NOT NULL DROP TABLE dbo.ms_Orders;
+IF OBJECT_ID('dbo.ms_Products', 'U') IS NOT NULL DROP TABLE dbo.ms_Products;
+IF OBJECT_ID('dbo.ms_Users', 'U') IS NOT NULL DROP TABLE dbo.ms_Users;
 
-CREATE TABLE dbo.Users (
+CREATE TABLE dbo.ms_Users (
     UserId INT IDENTITY(1,1) PRIMARY KEY,
     FullName NVARCHAR(150) NOT NULL,
     Login NVARCHAR(50) NOT NULL UNIQUE,
@@ -14,7 +14,7 @@ CREATE TABLE dbo.Users (
     IsActive BIT NOT NULL DEFAULT 1
 );
 
-CREATE TABLE dbo.Products (
+CREATE TABLE dbo.ms_Products (
     ProductId INT IDENTITY(1,1) PRIMARY KEY,
     ProductType NVARCHAR(30) NOT NULL,
     Title NVARCHAR(200) NOT NULL,
@@ -31,10 +31,10 @@ CREATE TABLE dbo.Products (
     IsActive BIT NOT NULL DEFAULT 1
 );
 
-CREATE TABLE dbo.Orders (
+CREATE TABLE dbo.ms_Orders (
     OrderId INT IDENTITY(1,1) PRIMARY KEY,
     OrderNumber NVARCHAR(20) NOT NULL UNIQUE,
-    UserId INT NULL FOREIGN KEY REFERENCES dbo.Users(UserId),
+    UserId INT NULL FOREIGN KEY REFERENCES dbo.ms_Users(UserId),
     CustomerName NVARCHAR(150) NOT NULL,
     Phone NVARCHAR(30) NOT NULL,
     Email NVARCHAR(100) NULL,
@@ -45,21 +45,21 @@ CREATE TABLE dbo.Orders (
     Comment NVARCHAR(500) NULL
 );
 
-CREATE TABLE dbo.OrderItems (
+CREATE TABLE dbo.ms_OrderItems (
     OrderItemId INT IDENTITY(1,1) PRIMARY KEY,
-    OrderId INT NOT NULL FOREIGN KEY REFERENCES dbo.Orders(OrderId) ON DELETE CASCADE,
-    ProductId INT NOT NULL FOREIGN KEY REFERENCES dbo.Products(ProductId),
+    OrderId INT NOT NULL FOREIGN KEY REFERENCES dbo.ms_Orders(OrderId) ON DELETE CASCADE,
+    ProductId INT NOT NULL FOREIGN KEY REFERENCES dbo.ms_Products(ProductId),
     Quantity INT NOT NULL,
     UnitPrice DECIMAL(10,2) NOT NULL
 );
 
-INSERT INTO dbo.Users (FullName, Login, Password, Phone, Email, Role, IsActive) VALUES
+INSERT INTO dbo.ms_Users (FullName, Login, Password, Phone, Email, Role, IsActive) VALUES
 (N'Иванов Петр Сергеевич', N'admin', N'admin123', N'+7 (900) 111-22-33', N'admin@musicshop.ru', N'Администратор', 1),
 (N'Смирнова Анна Олеговна', N'operator', N'operator123', N'+7 (900) 222-33-44', N'operator@musicshop.ru', N'Оператор', 1),
 (N'Кузнецов Максим Игоревич', N'client', N'client123', N'+7 (900) 333-44-55', N'client@mail.ru', N'Клиент', 1),
 (N'Петрова Елена Викторовна', N'elena', N'elena123', N'+7 (900) 444-55-66', N'elena@mail.ru', N'Клиент', 1);
 
-INSERT INTO dbo.Products (ProductType, Title, Artist, Genre, Subgenre, MediaType, ReleaseYear, Manufacturer, RetailPrice, WholesalePrice, StockQty, Description, IsActive) VALUES
+INSERT INTO dbo.ms_Products (ProductType, Title, Artist, Genre, Subgenre, MediaType, ReleaseYear, Manufacturer, RetailPrice, WholesalePrice, StockQty, Description, IsActive) VALUES
 (N'Запись', N'Thriller', N'Michael Jackson', N'Поп', N'Данс-поп', N'Винил', 1982, N'Epic Records', 2990.00, 1700.00, 8, N'Классический альбом Майкла Джексона', 1),
 (N'Запись', N'Back in Black', N'AC/DC', N'Рок', N'Хард-рок', N'CD', 1980, N'Atlantic Records', 1490.00, 800.00, 12, N'Один из самых известных рок-альбомов', 1),
 (N'Запись', N'The Dark Side of the Moon', N'Pink Floyd', N'Рок', N'Прогрессивный рок', N'Винил', 1973, N'Harvest Records', 3490.00, 2100.00, 3, N'Культовый альбом Pink Floyd', 1),
@@ -72,12 +72,12 @@ INSERT INTO dbo.Products (ProductType, Title, Artist, Genre, Subgenre, MediaType
 (N'Оборудование', N'SM58', N'Shure', NULL, NULL, NULL, 1966, N'Shure', 11990.00, 8200.00, 2, N'Динамический вокальный микрофон', 1),
 (N'Оборудование', N'Yamaha P-45', N'Yamaha', NULL, NULL, NULL, 2015, N'Yamaha', 49990.00, 39000.00, 1, N'Цифровое пианино', 1);
 
-INSERT INTO dbo.Orders (OrderNumber, UserId, CustomerName, Phone, Email, DeliveryMethod, DeliveryAddress, Status, CreatedAt, Comment) VALUES
+INSERT INTO dbo.ms_Orders (OrderNumber, UserId, CustomerName, Phone, Email, DeliveryMethod, DeliveryAddress, Status, CreatedAt, Comment) VALUES
 (N'ORD-0001', 3, N'Кузнецов Максим Игоревич', N'+7 (900) 333-44-55', N'client@mail.ru', N'Курьер', N'г. Ярославль, ул. Свободы, д. 10, кв. 5', N'Выполнен', '2026-03-01 10:30:00', N'Позвонить за час до доставки'),
 (N'ORD-0002', 4, N'Петрова Елена Викторовна', N'+7 (900) 444-55-66', N'elena@mail.ru', N'Самовывоз', NULL, N'В обработке', '2026-03-05 14:15:00', NULL),
 (N'ORD-0003', NULL, N'Сидоров Алексей Павлович', N'+7 (900) 555-66-77', N'sidorov@mail.ru', N'Почта', N'г. Ярославль, ул. Ленина, д. 25, кв. 12', N'Ожидает поступления', '2026-03-10 09:00:00', N'Заказ на отсутствующий товар');
 
-INSERT INTO dbo.OrderItems (OrderId, ProductId, Quantity, UnitPrice) VALUES
+INSERT INTO dbo.ms_OrderItems (OrderId, ProductId, Quantity, UnitPrice) VALUES
 (1, 1, 1, 2990.00),
 (1, 9, 1, 9990.00),
 (2, 7, 1, 15990.00),

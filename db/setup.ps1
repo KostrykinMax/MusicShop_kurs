@@ -1,4 +1,4 @@
-﻿$cs = "Server=stud-mssql.sttec.yar.ru,38325;Database=user42_db;User Id=user42_db;Password=user42;TrustServerCertificate=True;Encrypt=False;"
+﻿$cs = "Server=stud-mssql.sttec.yar.ru,38325;Database=user45_db;User Id=user45_db;Password=user45;TrustServerCertificate=True;Encrypt=False;"
 $c = New-Object System.Data.SqlClient.SqlConnection $cs
 $c.Open()
 $cmd = $c.CreateCommand()
